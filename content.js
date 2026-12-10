@@ -4,6 +4,9 @@
 const guides = [
   {
     id: "conectividad",
+    commands: ["ipconfig", "gateway", "ip-remota", "dns", "puerto", "ruta"],
+    commandIntro:
+      "Empezá por saber si falla un solo equipo o varios. Estas pruebas siguen el recorrido de una conexión IPv4. Usá el resultado de cada una para elegir la siguiente y reemplazá las direcciones de ejemplo por las del ticket.",
     group: "Redes",
     icon: "wifi",
     title: "Sin conexión a internet",
@@ -42,6 +45,7 @@ const guides = [
   },
   {
     id: "dns",
+    commands: ["dns", "puerto", "rutas"],
     group: "Redes",
     icon: "globe",
     title: "La intranet no abre",
@@ -73,6 +77,7 @@ const guides = [
   },
   {
     id: "rendimiento",
+    commands: ["procesos", "version", "disco"],
     group: "Sistema",
     icon: "activity",
     title: "El equipo está lento",
@@ -103,6 +108,7 @@ const guides = [
   },
   {
     id: "almacenamiento",
+    commands: ["disco"],
     group: "Sistema",
     icon: "drive",
     title: "Espacio insuficiente",
@@ -134,6 +140,7 @@ const guides = [
   },
   {
     id: "impresion",
+    commands: ["cola", "impresoras", "trabajos"],
     group: "Periféricos",
     icon: "printer",
     title: "La impresora no imprime",
@@ -165,6 +172,7 @@ const guides = [
   },
   {
     id: "aplicaciones",
+    commands: ["eventos", "procesos", "version"],
     group: "Aplicaciones",
     icon: "window",
     title: "Una aplicación se cierra",
@@ -227,6 +235,7 @@ const guides = [
   },
   {
     id: "permisos",
+    commands: ["identidad", "grupos", "politicas"],
     group: "Accesos",
     icon: "key",
     title: "Acceso denegado a una carpeta",
@@ -253,6 +262,102 @@ const guides = [
       0,
       "Leer y crear archivos requieren permisos distintos. Contrastá el permiso de escritura con el rol autorizado.",
       "El síntoma ya está delimitado a una operación sobre la carpeta.",
+    ],
+  },
+  {
+    id: "inicio-sesion",
+    group: "Accesos",
+    icon: "key",
+    title: "No puedo iniciar sesión",
+    description:
+      "Ubicá la falla en la cuenta, el dispositivo o el segundo factor.",
+    terms:
+      "login contraseña clave mfa segundo factor autenticador bloqueo correo usuario",
+    steps: [
+      [
+        "Identificá dónde se corta el acceso",
+        "Registrá el servicio, la cuenta esperada, la hora con zona horaria y el mensaje exacto. Distinguí entre el ingreso a Windows y el acceso a una aplicación.",
+      ],
+      [
+        "Comprobá el factor que falla",
+        "Preguntá si se aceptó la contraseña y qué método de verificación se ofreció. Si la notificación nunca llegó, revisá conectividad y métodos alternativos ya registrados. El usuario introduce sus propias credenciales.",
+      ],
+      [
+        "Recuperá y verificá con el usuario",
+        "Ante un bloqueo o la pérdida del teléfono, seguí el procedimiento de verificación de identidad de la organización. Si escalás, incluí el identificador de correlación cuando aparezca. Confirmá el acceso al servicio original.",
+      ],
+    ],
+    quiz: [
+      "El usuario perdió su teléfono y pide registrar otro para MFA. ¿Qué hacés primero?",
+      [
+        "Verificar su identidad por el procedimiento de recuperación",
+        "Pedirle que te dicte su contraseña",
+      ],
+      0,
+      "La recuperación debe vincular el nuevo método con la identidad correcta.",
+      "Una contraseña compartida expone la cuenta. Usá el procedimiento de recuperación.",
+    ],
+  },
+  {
+    id: "archivo",
+    group: "Sistema",
+    icon: "drive",
+    title: "Falta un archivo o se sobrescribió",
+    description:
+      "Localizá la copia correcta y comprobá la recuperación con el usuario.",
+    terms:
+      "datos backup respaldo papelera onedrive versiones archivo borrado sincronización",
+    steps: [
+      [
+        "Ubicá el archivo",
+        "Pedí nombre, ruta, última hora conocida y si estaba en el disco, una carpeta compartida o OneDrive. En una carpeta sincronizada, comprobá también el estado en la web con la cuenta correcta.",
+      ],
+      [
+        "Elegí la fuente de recuperación",
+        "Para un archivo eliminado, buscá en la papelera correspondiente. Para un documento sobrescrito, revisá el historial de versiones si está disponible. Si faltan copias, consultá el respaldo y su fecha con el responsable.",
+      ],
+      [
+        "Validá la copia",
+        "Cuando sea posible, recuperá con otro nombre o en una carpeta alternativa. Pedí que el usuario abra la copia y confirme su contenido antes de reemplazar el archivo actual.",
+      ],
+    ],
+    quiz: [
+      "El archivo sigue en OneDrive pero tiene cambios incorrectos de hoy. ¿Qué revisarías primero?",
+      ["La cola de impresión", "El historial de versiones del documento"],
+      1,
+      "Una versión anterior puede contener los datos previos al cambio.",
+      "El archivo existe. Buscá la versión anterior al cambio.",
+    ],
+  },
+  {
+    id: "correo-sospechoso",
+    group: "Seguridad",
+    icon: "key",
+    title: "Recibí un correo sospechoso",
+    description:
+      "Determiná si hubo interacción y reportá el mensaje por el canal correcto.",
+    terms:
+      "phishing seguridad enlace adjunto correo fraude credenciales incidente",
+    steps: [
+      [
+        "Averiguá qué ocurrió",
+        "Preguntá si solo recibió el mensaje, si abrió un enlace o adjunto, o si ingresó credenciales. Registrá la hora y el equipo afectado. Conservá el mensaje original.",
+      ],
+      [
+        "Reportá desde el canal oficial",
+        "Usá la función de reporte del cliente o el canal de seguridad de la organización. Evitá abrir el enlace para probarlo y compartí la evidencia por el medio indicado.",
+      ],
+      [
+        "Escalá según el impacto",
+        "Si ingresó credenciales o ejecutó un archivo, contactá de inmediato al equipo de seguridad con los hechos y las acciones tomadas. Para una cuenta expuesta, seguí el procedimiento de recuperación y revocación de sesiones.",
+      ],
+    ],
+    quiz: [
+      "El usuario escribió su contraseña en la página del correo. ¿Qué dato cambia la prioridad?",
+      ["El tamaño del mensaje", "La posible exposición de la cuenta"],
+      1,
+      "Informá la interacción y la hora para que seguridad inicie la contención.",
+      "El dato decisivo es qué información entregó o qué ejecutó el usuario.",
     ],
   },
 ];

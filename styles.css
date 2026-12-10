@@ -551,6 +551,80 @@ footer span:first-child {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.command-list {
+  display: grid;
+  gap: 9px;
+}
+.command-row,
+.ticket-check {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 10px;
+}
+.command-row summary,
+.ticket-check summary {
+  padding: 15px 18px;
+  cursor: pointer;
+  color: var(--green);
+}
+.command-heading {
+  display: inline-grid;
+  vertical-align: top;
+  width: calc(100% - 24px);
+  gap: 5px;
+}
+.command-heading strong {
+  color: var(--ink);
+}
+.command-heading code {
+  font: 13px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+.command-body {
+  border-top: 1px solid var(--line);
+  padding: 15px 18px 18px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.command-body p {
+  margin: 12px 0;
+}
+.command-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+}
+.command-body .code {
+  margin: 0;
+}
+.all-commands {
+  margin-top: 18px;
+}
+.ticket-check {
+  margin-top: 15px;
+}
+.ticket-check summary {
+  font-weight: 600;
+}
+.ticket-check li {
+  margin: 0 18px 9px 0;
+  line-height: 1.5;
+}
+@media (max-width: 430px) {
+  .bar-inner {
+    flex-wrap: wrap;
+    height: auto !important;
+    padding-top: 8px;
+  }
+  .bar-inner nav {
+    width: 100%;
+    gap: 22px;
+    height: 40px;
+  }
+}
 @media (max-width: 900px) {
   .bar-inner,
   main,
